@@ -1,0 +1,19 @@
+{
+  "name": "@keyspace/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "KEYSPACE core: keyspace chunk allocator, proof-of-search checkpoints, and a real secp256k1 CPU search worker.",
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "search": "node src/cli.ts",
+    "build:browser": "esbuild src/browser-worker.ts --bundle --format=iife --minify --outfile=../site/js/search-worker.js"
+  },
+  "dependencies": {
+    "@noble/curves": "1.9.7",
+    "@noble/hashes": "1.8.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

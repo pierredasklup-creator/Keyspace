@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>KEYSPACE</title>
+<meta name="claude:search" content="KEYSPACE is a cinematic landing page for a crowd treasure hunt on Bitcoin's unsolved puzzle wallets. Visitors explore a glowing WebGL map of a puzzle's keyspace, watch the 2015 puzzle transaction fan out as a constellation, see how the #66 prize was front-run, and can run a real in-browser key search. Dark plum and gold star-chart look, like a treasure map crossed with a radar.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Bitcoin has a real, unsolved treasure hunt worth millions. KEYSPACE turns it into a crew.">
+<meta name="theme-color" content="#120910">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..800,0..100;1,9..144,300..800,0..100&family=IM+Fell+English:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#board">Skip to the puzzles</a>
+
+<div id="loader" aria-hidden="true">
+  <div class="loader-inner">
+    <svg viewBox="0 0 120 120" class="loader-mark"><circle cx="60" cy="60" r="52"/><path d="M60 8v104M8 60h104"/><circle class="loader-dot" cx="60" cy="60" r="4"/></svg>
+    <p class="loader-line">Block 339,085 · 15 January 2015</p>
+  </div>
+</div>
+
+<div id="wipe" aria-hidden="true"><span></span></div>
+
+<header id="top">
+  <a class="brand" href="#hero" data-nav aria-label="KEYSPACE home">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13"/><path d="M16 3v26M3 16h26"/><circle cx="21" cy="11" r="2.4" class="fill"/></svg>
+    <span>KEYSPACE</span>
+  </a>
+  <nav aria-label="Sections">
+    <a href="#board" data-nav>The board</a>
+    <a href="#map" data-nav>The map</a>
+    <a href="#heist" data-nav>The heist</a>
+    <a href="#how" data-nav>How it works</a>
+    <a href="#token" data-nav>$KEYS</a>
+  </nav>
+  <div class="head-actions">
+    <button id="sound" class="icon-btn" aria-pressed="false" aria-label="Sound off. Turn sound on">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="mute" d="M16 9l6 6M22 9l-6 6"/></svg>
+    </button>
+    <a class="btn btn-gold sm" href="#join" data-nav>Join the hunt</a>
+  </div>
+</header>
+
+<main>
+<!-- ============ HERO ============ -->
+<section id="hero" aria-label="The 2015 puzzle transaction">
+  <div class="hero-stage">
+    <canvas id="hero-gl" aria-hidden="true"></canvas>
+    <canvas id="hero-labels" aria-hidden="true"></canvas>
+    <div class="hero-copy">
+      <div class="beat" data-beat="0">
+        <p class="kicker">A real treasure hunt, unfinished since 2015</p>
+        <h1>Somewhere in Bitcoin, <em>$<span data-stat="usdM">42.5</span> million</em> is waiting for the right number.</h1>
+        <p class="lede">In January 2015 someone locked Bitcoin in 160 puzzle wallets, each one harder than the last. Whoever finds a wallet's key keeps what's inside. <span data-stat="open">77</span> are still unsolved.</p>
+        <p class="scroll-cue" aria-hidden="true"><span></span>Scroll to open the chart</p>
+      </div>
+      <div class="beat" data-beat="1">
+        <p class="kicker">Block 339,085 · 15 Jan 2015</p>
+        <h2>One transaction. 256 locks.</h2>
+        <p>It sent coins to 256 addresses. Lock #1 had a 1-bit key. Lock #160 has a 160-bit key. Each one is twice as hard to pick as the one before.</p>
+      </div>
+      <div class="beat" data-beat="2">
+        <p class="kicker">Today, live from the chain</p>
+        <h2><span data-stat="solved">83</span> cracked. <em><span data-stat="open">77</span> still glowing.</em></h2>
+        <p>Dim stars have been solved. Gold stars still hold their prize: <span data-stat="btc">903</span> BTC in total. The smallest open one, <strong>#71</strong>, holds <span data-stat="p71">7.10</span> BTC.</p>
+      </div>
+      <div class="beat" data-beat="3">
+        <p class="kicker">Puzzle #71</p>
+        <h2>Let's go inside one.</h2>
+        <p>Its key is one number between 2<sup>70</sup> and 2<sup>71</sup>. That stretch of numbers is the map. Somewhere on it is an X.</p>
+      </div>
+    </div>
+    <div class="hero-legend" aria-hidden="true">
+      <span><i class="dot gold"></i>Open prize</span>
+      <span><i class="dot ring"></i>Open, public key known</span>
+      <span><i class="dot dim"></i>Solved</span>
+      <span><i class="dot ghost"></i>Withdrawn 2017</span>
+    </div>
+    <div class="hero-progress" aria-hidden="true"><span></span></div>
+  </div>
+</section>
+
+<!-- ============ ONE LINE ============ -->
+<section class="band oneline" aria-label="What KEYSPACE is">
+  <div class="wrap">
+    <p class="big-line">Bitcoin has a real, unsolved treasure hunt worth millions. <em>KEYSPACE turns it into a crew:</em> everyone searches a piece of the map, and when the key is found, the treasure is split.</p>
+    <div class="trio">
+      <div><b>Search together</b><span>Thousands of computers each take a slice of the map. No two search the same spot.</span></div>
+      <div><b>Prove it</b><span>Hidden checkpoints in every slice prove the work was really done.</span></div>
+      <div><b>Claim it safely</b><span>The winning claim goes privately to a miner. Nobody can snatch it on the way.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BOARD ============ -->
+<section id="board" class="band" aria-labelledby="board-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="board-h">The board</h2>
+      <p>Every open puzzle, its prize, and how hard it is. <span class="src" id="data-src">Snapshot · mempool.space · 19 Dec 2026</span></p>
+    </div>
+    <div class="board-tools" role="toolbar" aria-label="Filter puzzles">
+      <button class="chip on" data-filter="all" aria-pressed="true">All open</button>
+      <button class="chip" data-filter="pub" aria-pressed="false">Public key known</button>
+      <button class="chip" data-filter="addr" aria-pressed="false">Address only</button>
+      <button class="chip" data-filter="solved" aria-pressed="false">Recently solved</button>
+    </div>
+    <div class="board-feature" id="board-feature"></div>
+    <div class="board-grid" id="board-grid"></div>
+    <details class="explain">
+      <summary>Why are some puzzles much easier than their number suggests?</summary>
+      <div>
+        <p>Every Bitcoin wallet has a <b>private key</b> (the secret number) and a <b>public key</b> (a lock made from it). Normally you only see the wallet's <b>address</b>, a fingerprint of the lock.</p>
+        <p><b>Address only</b> (most puzzles): you can only guess numbers one by one and check each fingerprint. Twice the range, twice the work. Puzzle #71 means checking up to 2<sup>70</sup> numbers.</p>
+        <p><b>Public key known</b> (every 5th puzzle, because the creator sent small test payments out of them in 2019): with the lock itself visible, clever maths (Pollard's kangaroo) takes about the <i>square root</i> of the work. Puzzle #140 needs roughly 2<sup>70</sup> steps instead of 2<sup>139</sup>. That's why #135 fell in July 2026 while #71 still stands.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ============ MAP ============ -->
+<section id="map" aria-labelledby="map-h">
+  <div class="map-head band">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="map-h">The map of puzzle <span id="map-title">#71</span></h2>
+        <p>Every possible key, folded into a square along a space-filling curve. Gold is searched. Cyan sparks are crew members searching right now. Scroll or pinch to zoom, drag to explore, hover a cell to see who searched it.</p>
+      </div>
+    </div>
+  </div>
+  <div class="map-frame" id="map-frame">
+    <canvas id="map-gl" tabindex="0" aria-label="Interactive keyspace map. Use arrow keys to pan and plus or minus to zoom."></canvas>
+    <canvas id="map-overlay" aria-hidden="true"></canvas>
+    <div id="reticle" aria-hidden="true"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="14"/><path d="M30 2v16M30 42v16M2 30h16M42 30h16"/></svg><span></span></div>
+    <div class="map-hud tl">
+      <label class="sel">
+        <span class="visually-hidden">Puzzle</span>
+        <select id="map-puzzle" aria-label="Choose a puzzle to view"></select>
+      </label>
+      <div class="hud-stat"><b id="hud-searched">0.000%</b><span>searched by the crew</span></div>
+    </div>
+    <div class="map-hud tr">
+      <div class="zoom">
+        <button id="zoom-in" class="icon-btn" aria-label="Zoom in">+</button>
+        <button id="zoom-out" class="icon-btn" aria-label="Zoom out">−</button>
+        <button id="zoom-home" class="icon-btn" aria-label="Show the whole map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      </div>
+    </div>
+    <div class="map-hud bl">
+      <div class="scale-read"><span id="hud-zoom">1×</span><span id="hud-span">whole range</span></div>
+    </div>
+    <div class="map-hud br demo-tag">Crew activity on this map is a simulated demo</div>
+    <div id="tip" role="status" aria-live="polite"></div>
+    <aside id="lens" aria-label="Keys at this spot">
+      <header><b>Down to single keys</b><button class="icon-btn sm" id="lens-close" aria-label="Close key stream">×</button></header>
+      <p class="lens-range" id="lens-range"></p>
+      <ol id="lens-keys"></ol>
+      <p class="lens-note">Each line is a real private key from this spot and the real address it unlocks. These are derived live in your browser.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ JOIN ============ -->
+<section id="join" class="band" aria-labelledby="join-h">
+  <div class="wrap join-grid">
+    <div>
+      <h2 id="join-h">Light your own lantern.</h2>
+      <p>Press start and your browser really searches a slice of puzzle #71: it creates each key, builds its address, and checks it against the real treasure address. You'll appear on the map as a scanner.</p>
+      <p class="honest">Honest odds: a browser checks maybe 20,000 to 60,000 keys a second. Your chance of hitting #71 tonight is about <b>1 in 10<sup>13</sup></b>. It's real, but it's for the view. The real crew runs the GPU client.</p>
+      <div class="join-ctl">
+        <button id="mine" class="btn btn-gold lg" aria-pressed="false"><span class="lamp" aria-hidden="true"></span><span class="lbl">Start searching</span></button>
+        <div class="join-stats" aria-live="polite">
+          <div><b id="my-rate">0</b><span>keys / second</span></div>
+          <div><b id="my-total">0</b><span>keys checked</span></div>
+          <div><b id="my-hits">0</b><span>treasures found</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="stream" aria-label="Keys your browser is checking">
+      <div class="stream-head"><span>private key</span><span>address fingerprint</span></div>
+      <ol id="stream"></ol>
+      <div class="stream-idle" id="stream-idle">Your keys will stream here.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCALE ============ -->
+<section id="scale" class="band" aria-labelledby="scale-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="scale-h">How big is the map?</h2>
+      <p>Puzzle #71 alone has this many possible keys:</p>
+    </div>
+    <p class="mega" id="mega" aria-label="1,180,591,620,717,411,303,424">1,180,591,620,717,411,303,424</p>
+    <div class="ladder" id="ladder"></div>
+    <div class="calc">
+      <div class="calc-in">
+        <label for="gpus">If the crew had <b id="gpus-out">10,000</b> modern GPUs</label>
+        <input type="range" id="gpus" min="0" max="7" step="0.01" value="4">
+        <p class="calc-note">At about 5 billion keys a second each (a high-end gaming GPU on this job). Estimate.</p>
+      </div>
+      <div class="calc-out">
+        <div><b id="calc-exp">—</b><span>expected time to find #71</span></div>
+        <div><b id="calc-year">—</b><span>chance of finding it in the next year</span></div>
+        <div><b id="calc-prize">—</b><span>prize, at today's price</span></div>
+      </div>
+    </div>
+    <p class="fine">Sand: about 7.5×10<sup>18</sup> grains on all Earth's beaches (University of Hawaii estimate). Stars: roughly 10<sup>22</sup> to 10<sup>24</sup> in the observable universe. These are rough public estimates; the key count is exact.</p>
+  </div>
+</section>
+
+<!-- ============ HEIST ============ -->
+<section id="heist" aria-labelledby="heist-h">
+  <div class="heist-stage">
+    <canvas id="heist-cv" aria-hidden="true"></canvas>
+    <div class="heist-copy">
+      <div class="hbeat" data-h="0">
+        <p class="kicker">12 September 2024 · Puzzle #66</p>
+        <h2 id="heist-h">The night the treasure was stolen in plain sight.</h2>
+        <p>After years of searching, someone found the key to puzzle #66 and its 6.6 BTC. They sent the claim the normal way: into the <b>mempool</b>, the public waiting room every transaction sits in before a miner picks it up.</p>
+      </div>
+      <div class="hbeat" data-h="1">
+        <p class="kicker">The flaw</p>
+        <h2>The claim showed the lock.</h2>
+        <p>Spending from a wallet reveals its public key. For #66 that turned a 66-bit search into a ~33-bit one, which a bot can finish in seconds.</p>
+      </div>
+      <div class="hbeat" data-h="2">
+        <p class="kicker">The swarm</p>
+        <h2>Bots cracked it and outbid the finder.</h2>
+        <p>Bots watching the waiting room rebuilt the key and sent their own claim with a higher fee. The block that confirmed it paid <b>5.94 BTC</b> to a different address, with a fee of 76,395 sats. #69 later went through a public fee war too.</p>
+      </div>
+      <div class="hbeat" data-h="3">
+        <p class="kicker">The KEYSPACE way</p>
+        <h2><em>We don't get front-run.</em></h2>
+        <p>Our claim never enters the waiting room. It's sealed and handed straight to a mining pool through a private submission service, and nobody sees the lock until it's already in a block. The solvers of #67 and #68 reportedly claimed this way and kept their prizes.</p>
+      </div>
+    </div>
+    <div class="heist-legend" aria-hidden="true">
+      <span><i class="dot gold"></i>Finder's claim</span>
+      <span><i class="dot red"></i>Bot claims</span>
+      <span><i class="dot cyan"></i>KEYSPACE private claim</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW ============ -->
+<section id="how" class="band" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="how-h">How the crew works</h2>
+      <p>Five steps from picking a puzzle to splitting the treasure. The Solana program keeps the books.</p>
+    </div>
+    <ol class="steps" id="steps"></ol>
+
+    <div class="proof">
+      <div class="proof-copy">
+        <h3>Proof of honest work</h3>
+        <p>Every slice hides 16 secret checkpoint keys. You're only given their fingerprints, so the only way to find them is to really search. Report all 16 and your work is counted. Skip half the slice and the odds of faking it are 1 in 65,536.</p>
+        <div class="seg" role="radiogroup" aria-label="Worker behaviour">
+          <button role="radio" aria-checked="true" data-mode="honest" class="chip on">Honest worker</button>
+          <button role="radio" aria-checked="false" data-mode="lazy" class="chip">Skips half</button>
+        </div>
+        <p class="proof-verdict" id="proof-verdict" aria-live="polite"></p>
+      </div>
+      <canvas id="proof-cv" aria-label="A slice being searched, with hidden checkpoints lighting up as they are found"></canvas>
+    </div>
+
+    <div class="split">
+      <h3>When the key is found, the treasure is split on chain</h3>
+      <div class="split-bar" id="split-bar"></div>
+      <p class="split-eg" id="split-eg"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DASHBOARD ============ -->
+<section id="crew" class="band" aria-labelledby="crew-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="crew-h">The crew, right now</h2>
+      <p><span class="demo-pill">Simulated demo</span> These numbers show how the live dashboard will look. They're not real network stats yet.</p>
+    </div>
+    <div class="dash">
+      <div class="dash-main">
+        <span class="dash-label">Crew speed, keys per second</span>
+        <div class="odo" id="odo" aria-live="off"></div>
+        <canvas id="spark" aria-hidden="true"></canvas>
+      </div>
+      <div class="dash-side">
+        <div><b id="d-workers">0</b><span>workers online</span></div>
+        <div><b id="d-searched">0</b><span>of #71 searched</span></div>
+        <div><b id="d-eta">0</b><span>expected time to find #71 at this speed</span></div>
+        <div><b id="d-140">0</b><span>expected time for #140 (kangaroo)</span></div>
+      </div>
+      <div class="dash-feed">
+        <span class="dash-label">Checkpoint proofs</span>
+        <ol id="feed"></ol>
+      </div>
+      <div class="dash-lead">
+        <span class="dash-label">Crews this week</span>
+        <ol id="lead"></ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TOKEN ============ -->
+<section id="token" class="band" aria-labelledby="token-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="token-h">$KEYS</h2>
+      <p>The crew's membership card, bond and vote. It isn't a share of the prize by itself: you earn prize shares by searching.</p>
+    </div>
+    <div class="token-grid">
+      <div class="uses">
+        <div><b>Bond to join</b><span>Workers lock at least 10,000 $KEYS. Fake work burns 25% of it, fraud burns all of it. Seven-day exit.</span></div>
+        <div><b>Small boost</b><span>Bonding more earns up to a 1.25× multiplier on your searched share, capped so money can't outweigh compute.</span></div>
+        <div><b>Pick the target</b><span>Bonded holders vote on which puzzle the crew attacks next.</span></div>
+        <div><b>Share the upside</b><span>5% of every prize goes to stakers and 5% to the treasury, half of which buys back and burns $KEYS.</span></div>
+      </div>
+      <div class="alloc">
+        <svg id="alloc-ring" viewBox="0 0 200 200" role="img" aria-label="Token allocation ring"></svg>
+        <ul id="alloc-list"></ul>
+        <p class="fine">Proposed: 1,000,000,000 fixed supply, no presale. Crew rewards are paid per proven slice and halve every year for four years.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRUST ============ -->
+<section id="trust" class="band" aria-labelledby="trust-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="trust-h">The honest part</h2>
+      <p>Long shots are thrilling when you know they're long shots. Here's what can go wrong.</p>
+    </div>
+    <div class="risks">
+      <article><h3>The odds are brutal</h3><p>Address-only puzzles grow twice as hard with every step. #71 could take a big crew years, and the treasure could be found by someone else first. Then our share is zero.</p></article>
+      <article><h3>A finder could keep the key</h3><p>On address-only puzzles, the computer that hits the key sees it first. A dishonest finder who knows to claim privately could take everything. Bonds, the finder's bonus and a signed client make that costly, but <b>they can't make it impossible</b>. On public-key puzzles like #140 the risk is much lower: workers only report waypoints, and the coordinator spots the match. No single worker ever sees the key.</p></article>
+      <article><h3>The coordinator is trusted</h3><p>In v1 a coordinator hands out slices and verifies proofs. It commits to its secret seeds on chain and reveals them afterwards, so anyone can audit it. The claim and payout keys sit with a multisig, but that's still people you have to trust.</p></article>
+      <article><h3>Legal grey zones</h3><p>The creator called these puzzles a public challenge to measure cracking strength, but laws differ by country, and a token tied to prizes may be treated as a security. Get real legal advice before launch.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section id="cta" class="band" aria-label="Join">
+  <div class="wrap cta-inner">
+    <canvas id="cta-cv" aria-hidden="true"></canvas>
+    <h2>The X is out there.<br><em>Bring a lantern.</em></h2>
+    <div class="cta-row">
+      <a class="btn btn-gold lg" href="#join" data-nav>Start searching in your browser</a>
+      <a class="btn btn-ghost lg" href="#how" data-nav>Read how it works</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap foot">
+    <div>
+      <b class="foot-brand">KEYSPACE</b>
+      <p>Puzzle balances: the mempool.space public API, read <span id="foot-when">19 Dec 2026</span>. Solve dates come from on-chain spend times. Bitcoin price from the mempool.space price feed. The #66 front-run and the #67/#68 private claims are as widely reported and checked against the chain. Crew stats, workers and leaderboards are a simulated demo.</p>
+    </div>
+    <p class="fine">Not financial advice. Nothing on this page is an offer of tokens.</p>
+  </div>
+</footer>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
